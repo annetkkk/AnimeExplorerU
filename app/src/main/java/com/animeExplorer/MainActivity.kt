@@ -101,11 +101,12 @@ private fun AnimeListRoute(navController: NavHostController) {
         state.error != null -> AnimeListUiState.ERROR
         else -> AnimeListUiState.SUCCESS
     }
-    
+
     AnimeListScreen(
         uiState = uiState,
         animeList = state.animeList,
         error = state.error,
+        errorType = state.errorType,
         onAction = { action ->
             when (action) {
                 is AnimeListAction.LoadAnimeList -> viewModel.loadAnimeList(action.forceRefresh)

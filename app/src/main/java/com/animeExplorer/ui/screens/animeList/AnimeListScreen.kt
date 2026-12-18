@@ -41,6 +41,9 @@ import com.animeExplorer.ui.animations.FadeInAnimation
 import com.animeExplorer.ui.components.ErrorContent
 import com.animeExplorer.ui.screens.animeList.components.AnimeList
 import com.animeExplorer.util.AppConstants
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Warning
+import com.animeExplorer.ui.viewmodel.AnimeListErrorType
 
 /**
  * Main screen for displaying the list of anime with modern UI design and animations.
@@ -59,7 +62,8 @@ fun AnimeListScreen(
     animeList: List<AnimeEntity>,
     error: String?,
     onAction: (AnimeListAction) -> Unit,
-    onEvent: (AnimeListEvent) -> Unit
+    onEvent: (AnimeListEvent) -> Unit,
+    errorType: AnimeListErrorType? = null
 ) {
     LaunchedEffect(Unit) {
         onAction(AnimeListAction.LoadAnimeList())
@@ -138,9 +142,26 @@ fun AnimeListScreen(
                                 shape = RoundedCornerShape(16.dp),
                                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                             ) {
+
                                 ErrorContent(
-                                    error = error ?: AppConstants.ERROR_TEXT,
-                                    onRetry = { onAction(AnimeListAction.RetryLoadAnimeList) },
+                                    error = if (errorType == AnimeListErrorType.NO_INTERNET) {
+                                        "Check your internet connection and try again."
+                                    } else {
+                                        "We couldn't load the top anime list. Please try again."
+                                    },
+                                    title = if (errorType == AnimeListErrorType.NO_INTERNET) {
+                                        "You're offline!"
+                                    } else {
+                                        "Something went wrong!"
+                                    },
+                                    icon = if (errorType == AnimeListErrorType.NO_INTERNET) {
+                                        Icons.Default.Info
+                                    } else {
+                                        Icons.Default.Warning
+                                    },
+                                    onRetry = {
+                                        onAction(AnimeListAction.RetryLoadAnimeList)
+                                    },
                                     modifier = Modifier.padding(24.dp)
                                 )
                             }

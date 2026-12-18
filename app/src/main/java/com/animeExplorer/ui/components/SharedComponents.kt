@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.animeExplorer.ui.animations.BounceAnimation
 import com.animeExplorer.ui.animations.FadeInAnimation
 import com.animeExplorer.util.AppConstants
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * Reusable error content component with modern design and animations.
@@ -30,7 +31,9 @@ import com.animeExplorer.util.AppConstants
 fun ErrorContent(
     error: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    title: String = AppConstants.OOPS_MESSAGE,
+    icon: ImageVector = Icons.Default.Warning
 ) {
     BounceAnimation(visible = true) {
         Column(
@@ -39,7 +42,7 @@ fun ErrorContent(
         ) {
             FadeInAnimation(visible = true) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
                     tint = MaterialTheme.colorScheme.error
@@ -50,7 +53,7 @@ fun ErrorContent(
             
             FadeInAnimation(visible = true) {
                 Text(
-                    text = AppConstants.OOPS_MESSAGE,
+                    text = title,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error

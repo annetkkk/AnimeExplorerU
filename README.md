@@ -5,6 +5,24 @@ Anime Explorer is a modern Android app built with Jetpack Compose, MVVM Clean Ar
 ## 📹 Demo
 https://github.com/user-attachments/assets/847417a5-e182-45fe-aaf4-2dd333d3fa77
 
+
+## Homework 2 — Error Handling
+
+Implemented two distinct error screens for the top anime list.
+
+- **No internet:** displays a dedicated offline screen when the device has no validated internet connection and the anime list is empty.
+- **Other loading errors:** displays a separate error screen for failed requests when internet connectivity is available.
+- Each screen has its own icon, title and description.
+- Both screens support retrying the request.
+
+### Error Handling Demo
+
+https://github.com/user-attachments/assets/991d98c4-56e9-4bcf-9979-0dc369c1f402
+
+### Release
+
+[Download signed APK, AAB and demo video](https://github.com/annetkkk/AnimeExplorerU/releases/tag/v1.0.0)
+
 ## Objective Implementation Status
 
 ### 1. Anime List Page

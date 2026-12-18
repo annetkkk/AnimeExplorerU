@@ -28,7 +28,8 @@ val viewModelModule = module {
     viewModel<AnimeListViewModel> {
         AnimeListViewModel(
             repository = get<AnimeRepository>(),
-            mainDispatcher = get()
+            mainDispatcher = get(),
+            appContext = get()
         )
     }
     

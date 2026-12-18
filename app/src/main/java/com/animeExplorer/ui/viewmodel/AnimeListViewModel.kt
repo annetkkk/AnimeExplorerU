@@ -10,17 +10,27 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.animeExplorer.util.NetworkChecker
 
 /**
  * State class representing the UI state for the anime list screen.
  * @author Udit
  */
+
+enum class AnimeListErrorType {
+    NO_INTERNET,
+    OTHER
+}
+
 data class AnimeListState(
     val animeList: List<AnimeEntity> = emptyList(),
     val isLoading: Boolean = false,
     val error: String? = null,
+    val errorType: AnimeListErrorType? = null,
     val isRefreshing: Boolean = false
 )
+
 
 /**
  * ViewModel for managing anime list screen state and business logic.
@@ -32,7 +42,8 @@ data class AnimeListState(
  */
 class AnimeListViewModel(
     private val repository: AnimeRepository,
-    private val mainDispatcher: CoroutineDispatcher
+    private val mainDispatcher: CoroutineDispatcher,
+    private val appContext: Context
 ) : ViewModel() {
     
     private val _state = MutableStateFlow(AnimeListState())
@@ -53,7 +64,8 @@ class AnimeListViewModel(
             _state.value = _state.value.copy(
                 isLoading = !forceRefresh,
                 isRefreshing = forceRefresh,
-                error = null
+                error = null,
+                errorType = null
             )
             
             repository.getTopAnime(forceRefresh)
@@ -62,14 +74,26 @@ class AnimeListViewModel(
                         animeList = animeList,
                         isLoading = false,
                         isRefreshing = false,
-                        error = null
+                        error = null,
+                        errorType = null
                     )
                 }
+
                 .onFailure { exception ->
+                    val errorType =
+                        if (!NetworkChecker.isInternetAvailable(appContext) &&
+                            _state.value.animeList.isEmpty()
+                        ) {
+                            AnimeListErrorType.NO_INTERNET
+                        } else {
+                            AnimeListErrorType.OTHER
+                        }
+
                     _state.value = _state.value.copy(
                         isLoading = false,
                         isRefreshing = false,
-                        error = exception.message ?: "Unknown error occurred"
+                        error = exception.message ?: "Unknown error occurred",
+                        errorType = errorType
                     )
                 }
         }
